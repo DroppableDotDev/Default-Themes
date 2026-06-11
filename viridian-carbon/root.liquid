@@ -1,0 +1,74 @@
+{% comment %}
+  root.liquid - Root layout wrapper. All pages are rendered inside this wrapper.
+
+  Required Content:
+  - {{ header_critical_content }}: Critical content injected by Droppable such as styles and scripts for consistent functionality.
+    This tag must be included in the <head> of the template. Placing elsewhere will cause errors when rendering.
+{% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="googlebot" content="noindex,nofollow">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="preconnect" href="https://web-content.genxsoftware.net/"/>
+    <link
+      rel="stylesheet"
+      href="https://web-content.genxsoftware.net/styling/fonts/cabin/index.css"
+    >
+
+    <title>{{ page_title }}</title>
+
+    {% for icon in theme.favicons %}
+      <link
+        rel="{{ icon.rel }}"
+        href="{{ icon.href }}"
+        {% if icon.size %}
+          sizes="{{ icon.size }}"
+        {% endif %}
+        {% if icon.type %}
+          type="{{ icon.type }}"
+        {% endif %}
+      >
+    {% endfor %}
+
+    {{ header_critical_content }}
+  </head>
+  <body class="queue-root">
+    <div class="queue-page_wrapper">
+      <div class="queue-card">
+        {% render 'page-queue.liquid' %}
+      </div>
+    </div>
+  </body>
+</html>
+
+{% style %}
+  .queue-root {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .queue-page_wrapper {
+    display: flex;
+    padding: 1rem;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .queue-card {
+    padding: 2rem;
+    border-radius: 1rem;
+    width: 100%;
+    max-width: 36rem;
+    text-align: center;
+    background: #1f1f1f;
+    color: #fff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border: 1px solid #fff;
+  }
+{% endstyle %}
