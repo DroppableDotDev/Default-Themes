@@ -1,0 +1,34 @@
+{% comment %}
+  Position, total, and estimated wait — or the ended / redirecting states.
+{% endcomment %}
+
+<div id="queue-ended" class="queue-stats" hidden>
+  <div class="queue-item-card queue-item-card--center">
+    <span class="queue-title queue-ended-title">Queue has ended</span>
+  </div>
+</div>
+
+<div id="queue-redirecting" class="queue-stats" hidden>
+  <div class="queue-item-card queue-item-card--center">
+    <span class="queue-title">You are now being redirected</span>
+  </div>
+</div>
+
+<div id="queue-stats" class="queue-stats">
+  <div class="queue-item-card queue-stat">
+    <span class="queue-subtext queue-stat-label">Your Position</span>
+    <span class="queue-title queue-stat-value">
+      <span id="queue-position-current">0</span>/<span id="queue-position-at-join">0</span>
+    </span>
+  </div>
+
+  <div id="queue-total-row" class="queue-item-card queue-stat" hidden>
+    <span class="queue-subtext queue-stat-label">Total in Queue</span>
+    <span id="queue-total" class="queue-title queue-stat-value">0</span>
+  </div>
+
+  <div class="queue-item-card queue-stat">
+    <span class="queue-subtext queue-stat-label">Estimated Wait</span>
+    <span id="queue-wait" class="queue-title queue-stat-value">Calculating...</span>
+  </div>
+</div>

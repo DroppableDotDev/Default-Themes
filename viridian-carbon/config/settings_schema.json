@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Logo",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "default": "https://web-content.genxsoftware.net/brands/droppable.webp"
+      },
+      {
+        "type": "url",
+        "id": "logo_link",
+        "label": "Logo link",
+        "default": "https://droppable.dev",
+        "info": "Where the logo goes when clicked. Leave blank to make the logo not clickable."
+      },
+      {
+        "type": "text",
+        "id": "logo_max_height",
+        "label": "Logo max height",
+        "default": "4rem"
+      }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{% comment %}
+  Out-of-stock warning from the legacy queue page. Shown by queue-runtime.js
+  when product info reports oos while the visitor is still in line.
+{% endcomment %}
+
+<div id="queue-oos-modal" class="queue-modal" role="dialog" aria-modal="true" aria-labelledby="queue-oos-title" hidden>
+  <div class="queue-item-card queue-modal-card">
+    <h2 id="queue-oos-title" class="queue-title queue-modal-title">Oh no!</h2>
+    <p class="queue-subtext">Your product went out of stock.</p>
+    <p class="queue-subtext">You can stay in the queue and choose another product when it's your turn.</p>
+    <p class="queue-disclaimer">Product availability is not guaranteed!</p>
+    <p class="queue-subtext queue-modal-countdown">Closing in <span id="queue-oos-countdown">20</span>s</p>
+    <div class="queue-modal-actions">
+      <button id="queue-oos-ok" type="button" class="queue-button">OK</button>
+    </div>
+  </div>
+</div>

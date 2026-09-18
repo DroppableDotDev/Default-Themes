@@ -1,0 +1,27 @@
+{% comment %}
+  Circular "through queue" progress. Percent is filled by queue-runtime.js.
+{% endcomment %}
+
+<div class="queue-progress" aria-label="Queue progress">
+  <svg class="queue-progress-svg" viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="queue-progress-outline" stroke-width="10" stroke="currentColor" fill="transparent" r="44" cx="50" cy="50"></circle>
+    <circle class="queue-progress-bg" stroke-width="8" stroke="currentColor" fill="transparent" r="40" cx="50" cy="50"></circle>
+    <circle
+      id="queue-progress-fg"
+      class="queue-progress-fg"
+      stroke-width="8"
+      stroke-dasharray="0 251"
+      stroke-linecap="round"
+      stroke="currentColor"
+      fill="transparent"
+      r="40"
+      cx="50"
+      cy="50"
+      transform="rotate(-90 50 50)"
+    ></circle>
+  </svg>
+  <div class="queue-progress-label">
+    <span id="queue-progress-percent" class="queue-title queue-progress-value">0%</span>
+    <span class="queue-subtext queue-progress-caption">through queue</span>
+  </div>
+</div>

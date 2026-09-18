@@ -1,0 +1,25 @@
+{% comment %}
+  Product column from the legacy queue page: image, name, stock badge.
+  Hidden until drop data includes product info.
+{% endcomment %}
+
+<div id="queue-product" class="queue-product"{% unless product %} hidden{% endunless %}>
+  <img
+    id="queue-product-image"
+    class="queue-product-image"
+    {% if product.image %}src="{{ product.image }}"{% endif %}
+    alt="{{ product.name | default: 'Product' }}"
+    width="80"
+    height="80"
+    {% unless product.image %}hidden{% endunless %}
+  >
+  <div class="queue-product-name-wrap">
+    <h3 id="queue-product-name" class="queue-title queue-product-name" title="{{ product.name }}">{{ product.name }}</h3>
+  </div>
+  <span
+    id="queue-product-stock"
+    class="queue-stock {% if product.oos %}queue-stock--out{% else %}queue-stock--in{% endif %}"
+  >
+    {%- if product.oos -%}Out of Stock{%- else -%}In Stock{%- endif -%}
+  </span>
+</div>

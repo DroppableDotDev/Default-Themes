@@ -1,0 +1,21 @@
+{% comment %}
+  Logo. Always present: Droppable default, or the store's custom image from theme settings.
+{% endcomment %}
+
+<div class="queue-logo">
+  <a
+    {% if settings.logo_link != blank %}
+      href="{{ settings.logo_link }}"
+      target="_blank"
+      rel="noopener noreferrer"
+    {% endif %}
+  >
+    <img
+      src="{{ settings.logo }}"
+      alt="Logo"
+      {% if settings.logo_max_height != blank %}
+        style="max-height: {{ settings.logo_max_height }}"
+      {% endif %}
+    >
+  </a>
+</div>

@@ -1,0 +1,72 @@
+{% comment %}
+  error.liquid - Standalone error document (not wrapped by root.liquid).
+
+  Used when the queue session is missing or invalid. Matches the error state
+  of the legacy Viridian Carbon queue page. No product column or progress ring.
+
+  Required Content:
+  - {{ header_critical_content }}
+  - {{ footer_critical_content }}
+  - {{ error_code }} / {{ error_message }}
+  - {{ message }}: optional drop operator message, rendered in the message card
+  - {{ return_url }} / {{ return_url_text }}
+{% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="googlebot" content="noindex,nofollow">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="preconnect" href="https://web-content.genxsoftware.net/"/>
+    <link
+      rel="stylesheet"
+      href="https://web-content.genxsoftware.net/styling/fonts/cabin/index.css"
+    >
+
+    <title>{{ page_title }}</title>
+
+    {% for icon in theme.favicons %}
+      <link
+        rel="{{ icon.rel }}"
+        href="{{ icon.href }}"
+        {% if icon.size %}
+          sizes="{{ icon.size }}"
+        {% endif %}
+        {% if icon.type %}
+          type="{{ icon.type }}"
+        {% endif %}
+      >
+    {% endfor %}
+
+    {{ header_critical_content }}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body class="queue-root">
+    <div class="queue-page_wrapper">
+      <div class="queue-card">
+        {% render 'components/logo.liquid' %}
+        {% render 'components/message.liquid' %}
+        <p class="queue-error">
+          Error:
+          {%- if error_message %}
+            {{ error_message }}
+          {%- else %}
+            Error loading queue data
+          {%- endif -%}
+        </p>
+        {% if error_code %}
+          <p class="queue-subtext queue-error-code">Reference: {{ error_code }}</p>
+        {% endif %}
+        {% if return_url %}
+          <p class="queue-return">
+            <a class="queue-button" href="{{ return_url }}">{{ return_url_text | default: 'Go back' }}</a>
+          </p>
+        {% endif %}
+        {{ footer_critical_content }}
+      </div>
+    </div>
+  </body>
+</html>
