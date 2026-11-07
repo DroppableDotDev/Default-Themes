@@ -1,8 +1,8 @@
 {% comment %}
-  Optional operator / queue message card. Hidden until a message is supplied.
+  The drop's message card. Hidden when there is no message.
 {% endcomment %}
 
-<div id="queue-message" class="queue-message"{% unless message %} hidden{% endunless %}>
+<div id="queue-message" class="queue-message"{% if message == blank %} hidden{% endif %}>
   <div class="queue-item-card queue-message-card">
     <p id="queue-message-text" class="queue-title queue-message-text">{{ message }}</p>
   </div>

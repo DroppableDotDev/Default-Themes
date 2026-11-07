@@ -6,6 +6,14 @@
     This tag must be included in the <head> of the template. Placing elsewhere will cause errors when rendering.
   - {{ footer_critical_content }}: Platform branding (Powered by Droppable). Visibility is controlled by admin plan permissions, not theme settings.
     This tag must be included in the template footer.
+
+  Data provided by Droppable:
+  - page_title, theme.favicons, theme.store_name
+  - settings: values from config/settings_data.json over config/settings_schema.json defaults
+  - message: the drop's message (blank when none)
+  - product: { name, image, oos } for the product the visitor queued for (blank when unknown)
+  - queue: { position, at_join, total, percent, wait, ended, in_active_batch } at render time
+  Live updates come from Droppable's root.js through window.Droppable (see assets/queue-runtime.js).
 {% endcomment %}
 
 <!DOCTYPE html>
@@ -16,6 +24,7 @@
     <meta name="robots" content="noindex,nofollow">
     <meta name="googlebot" content="noindex,nofollow">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="darkreader-lock">
     <link rel="preconnect" href="https://web-content.genxsoftware.net/"/>
     <link
       rel="stylesheet"
@@ -39,11 +48,12 @@
 
     {{ header_critical_content }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% render 'components/theme-colors.liquid' %}
   </head>
   <body class="queue-root">
     <div class="queue-page_wrapper">
       <div class="queue-card">
-        {% render 'pages/page-queue.liquid' %}
+        {% render 'pages/page-queue.liquid', message: message, product: product, queue: queue %}
         {{ footer_critical_content }}
       </div>
     </div>

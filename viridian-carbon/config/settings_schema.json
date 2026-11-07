@@ -19,7 +19,77 @@
         "type": "text",
         "id": "logo_max_height",
         "label": "Logo max height",
-        "default": "4rem"
+        "default": "100px"
+      }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Page background",
+        "default": "#121212"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_error",
+        "label": "Error text",
+        "default": "#139B54"
+      },
+      {
+        "type": "color",
+        "id": "color_bar",
+        "label": "Progress bar",
+        "default": "#121212"
+      },
+      {
+        "type": "color",
+        "id": "color_bar_outline",
+        "label": "Progress outline",
+        "default": "#139B54"
+      },
+      {
+        "type": "color",
+        "id": "color_queue_card_border",
+        "label": "Card border",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_queue_card_background",
+        "label": "Card background",
+        "default": "#1f1f1f"
+      },
+      {
+        "type": "color",
+        "id": "color_queue_item_card_background",
+        "label": "Item card background",
+        "default": "#121212"
+      }
+    ]
+  },
+  {
+    "name": "Page",
+    "settings": [
+      {
+        "type": "text",
+        "id": "page_title",
+        "label": "Browser tab title",
+        "default": "Queue"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Leave blank to use the browser default."
       }
     ]
   }

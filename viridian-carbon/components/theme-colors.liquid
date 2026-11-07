@@ -1,0 +1,17 @@
+{% comment %}
+  Theme colors from settings (Colors group), as the CSS variables base.css uses.
+  Defaults are the original Droppable default theme.
+{% endcomment %}
+
+<style id="queue-theme-colors">
+  :root {
+    --color-background: {{ settings.color_background | default: '#121212' }};
+    --color-text: {{ settings.color_text | default: '#ffffff' }};
+    --color-error: {{ settings.color_error | default: '#139B54' }};
+    --color-bar: {{ settings.color_bar | default: '#121212' }};
+    --color-bar-outline: {{ settings.color_bar_outline | default: '#139B54' }};
+    --color-queue-card-border: {{ settings.color_queue_card_border | default: '#ffffff' }};
+    --color-queue-card-background: {{ settings.color_queue_card_background | default: '#1f1f1f' }};
+    --color-queue-item-card-background: {{ settings.color_queue_item_card_background | default: '#121212' }};
+  }
+</style>

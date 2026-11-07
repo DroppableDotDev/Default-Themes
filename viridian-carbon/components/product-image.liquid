@@ -1,20 +1,23 @@
 {% comment %}
-  Product column from the legacy queue page: image, name, stock badge.
-  Hidden until drop data includes product info.
+  Product column: image, name (scrolls when longer than 25 characters), stock badge.
 {% endcomment %}
 
-<div id="queue-product" class="queue-product"{% unless product %} hidden{% endunless %}>
+<div id="queue-product" class="queue-product">
   <img
     id="queue-product-image"
     class="queue-product-image"
     {% if product.image %}src="{{ product.image }}"{% endif %}
-    alt="{{ product.name | default: 'Product' }}"
-    width="80"
-    height="80"
+    alt="Product"
+    width="20"
+    height="20"
     {% unless product.image %}hidden{% endunless %}
   >
   <div class="queue-product-name-wrap">
-    <h3 id="queue-product-name" class="queue-title queue-product-name" title="{{ product.name }}">{{ product.name }}</h3>
+    <h3
+      id="queue-product-name"
+      class="queue-title queue-product-name{% if product.name.size > 25 %} animate-marquee{% endif %}"
+      title="{{ product.name }}"
+    >{{ product.name }}</h3>
   </div>
   <span
     id="queue-product-stock"

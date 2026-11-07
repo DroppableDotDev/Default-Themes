@@ -1,7 +1,9 @@
 {% comment %}
-  Circular "through queue" progress. Percent is filled by queue-runtime.js.
+  Circular "through queue" progress. queue.percent is the server's value at render time;
+  queue-runtime.js animates it from then on (the ring circumference is ~251).
 {% endcomment %}
 
+{%- assign percent = queue.percent | default: 0 -%}
 <div class="queue-progress" aria-label="Queue progress">
   <svg class="queue-progress-svg" viewBox="0 0 100 100" aria-hidden="true">
     <circle class="queue-progress-outline" stroke-width="10" stroke="currentColor" fill="transparent" r="44" cx="50" cy="50"></circle>
@@ -10,7 +12,7 @@
       id="queue-progress-fg"
       class="queue-progress-fg"
       stroke-width="8"
-      stroke-dasharray="0 251"
+      stroke-dasharray="{{ percent | times: 2.51 }} 251"
       stroke-linecap="round"
       stroke="currentColor"
       fill="transparent"
@@ -21,7 +23,7 @@
     ></circle>
   </svg>
   <div class="queue-progress-label">
-    <span id="queue-progress-percent" class="queue-title queue-progress-value">0%</span>
+    <span id="queue-progress-percent" class="queue-title queue-progress-value">{{ percent }}%</span>
     <span class="queue-subtext queue-progress-caption">through queue</span>
   </div>
 </div>

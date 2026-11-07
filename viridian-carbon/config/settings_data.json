@@ -2,6 +2,15 @@
   "current": {
     "logo": "https://web-content.genxsoftware.net/brands/droppable.webp",
     "logo_link": "https://droppable.dev",
-    "logo_max_height": "4rem"
+    "logo_max_height": "100px",
+    "color_background": "#121212",
+    "color_text": "#ffffff",
+    "color_error": "#139B54",
+    "color_bar": "#121212",
+    "color_bar_outline": "#139B54",
+    "color_queue_card_border": "#ffffff",
+    "color_queue_card_background": "#1f1f1f",
+    "color_queue_item_card_background": "#121212",
+    "page_title": "Queue"
   }
 }

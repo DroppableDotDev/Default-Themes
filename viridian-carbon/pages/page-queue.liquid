@@ -1,24 +1,25 @@
 {% comment %}
   pages/page-queue.liquid - Viridian Carbon in-queue page.
 
-  Ports the legacy Droppable queue UI: logo, circular progress, product column,
-  message, position / wait stats, disclaimer, and out-of-stock modal.
+  Same layout and behaviour as the original Droppable queue page: logo, circular progress, product column,
+  message, position / total / wait stats (or "Queue has ended"), reminder footer, and the out-of-stock modal.
+  Everything is rendered from the server data first; assets/queue-runtime.js keeps it live.
 {% endcomment %}
 
 {% render 'components/logo.liquid' %}
 
 <div id="queue-error" class="queue-error-view" hidden>
-  <p id="queue-error-message" class="queue-error">Error loading queue data</p>
+  <p id="queue-error-message" class="queue-error">Error: Error loading queue data</p>
 </div>
 
 <div id="queue-live" class="queue-live">
   <div class="queue-hero">
-    {% render 'components/progress-ring.liquid' %}
-    {% render 'components/product-image.liquid' %}
+    {% render 'components/progress-ring.liquid', queue: queue %}
+    {% render 'components/product-image.liquid', product: product %}
   </div>
 
-  {% render 'components/message.liquid' %}
-  {% render 'components/stats.liquid' %}
+  {% render 'components/message.liquid', message: message %}
+  {% render 'components/stats.liquid', queue: queue %}
   {% render 'components/footer.liquid' %}
 </div>
 
