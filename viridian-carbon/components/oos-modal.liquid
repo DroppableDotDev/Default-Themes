@@ -1,6 +1,6 @@
 {% comment %}
   Out-of-stock warning. queue-runtime.js shows it when the visitor's product goes out of stock while they
-  are still in line, counts down 5 seconds, then shows "This product is out of stock" and stops updating.
+  are still in line, counts down 20 seconds, then shows "This product is out of stock" and stops updating.
 {% endcomment %}
 
 <div id="queue-oos-modal" class="queue-modal" role="dialog" aria-modal="true" aria-labelledby="queue-oos-title" hidden>
@@ -9,7 +9,7 @@
     <p class="queue-subtext queue-modal-text">Your product went out of stock.</p>
     <p class="queue-subtext queue-modal-text">You can stay in the queue and choose another product when it's your turn.</p>
     <p class="queue-disclaimer queue-modal-disclaimer">Product availability is not guaranteed!</p>
-    <p class="queue-subtext queue-modal-countdown">Closing in <span id="queue-oos-countdown">5</span>s</p>
+    <p class="queue-subtext queue-modal-countdown">Closing in <span id="queue-oos-countdown">20</span>s</p>
     <div class="queue-modal-actions">
       <button id="queue-oos-ok" type="button" class="queue-button queue-modal-button">OK</button>
     </div>

@@ -12,7 +12,7 @@
 (function () {
   var Droppable = window.Droppable || (window.Droppable = {});
 
-  var OOS_COUNTDOWN_SECONDS = 5;
+  var OOS_COUNTDOWN_SECONDS = 20;
 
   var ackOos = false;
   var oosCountdown = null;
